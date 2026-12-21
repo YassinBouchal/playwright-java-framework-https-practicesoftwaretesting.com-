@@ -8,7 +8,7 @@ Feature: Add products to shopping cart
 
   @TOOL-108
   Scenario Outline: Add a product to the cart
-    When I add <quantity> units of the product to the cart
+    When I add <quantity> unit of the product to the cart
     Then I should see the confirmation "Product added to shopping cart."
     And the cart badge should show <quantity>
 

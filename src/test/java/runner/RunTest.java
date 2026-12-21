@@ -23,7 +23,7 @@ import java.util.logging.Logger;
 @CucumberOptions(
         features = "src/test/resources/features",
         glue = "step_definitions",
-        tags = "@TOOL-108 and not @ignore",
+        tags = "@TOOL-111 and not @ignore",
         plugin = {"pretty", "json:target/cucumber.json", "html:target/cucumber-report.html"}
 )
 

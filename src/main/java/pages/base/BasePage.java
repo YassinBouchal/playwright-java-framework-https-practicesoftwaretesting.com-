@@ -52,4 +52,22 @@ public class BasePage {
     protected Locator byDataTest(String id) {
         return getBrowserManager().getPage().locator("[data-test='" + id + "']");
     }
+
+    protected Locator byText(String text) {
+        return getBrowserManager().getPage().getByText(text);
+    }
+
+    public void goToCart() {
+        byDataTest("nav-cart").click();
+        getBrowserManager().getPage().waitForURL("**/checkout");
+    }
+
+    public void goToInvoicesPage() {
+        navigate("https://practicesoftwaretesting.com/account/invoices");
+        getBrowserManager().getPage().waitForURL("**/account/invoices");
+    }
+
+    public Locator pageTitle() {
+        return byDataTest("page-title");
+    }
 }

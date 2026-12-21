@@ -72,8 +72,6 @@ public class HomeSteps {
         // Store listedPrice to the TestContext class
         String listedPrice = targetCard.locator("[data-test=\"product-price\"]").innerText();
         testContext.setListedPrice(listedPrice);
-        System.out.println("Listed price: " + listedPrice);
-
         homePage.openProduct(productName);
     }
 
@@ -212,5 +210,10 @@ public class HomeSteps {
     @And("I am on the product page of {string}")
     public void i_am_on_the_product_page_of(String productName) {
         homePage.openProduct(productName);
+    }
+
+    @And("I go to Contact page")
+    public void i_go_to_contact_page() {
+        homePage.clickContactButton();
     }
 }

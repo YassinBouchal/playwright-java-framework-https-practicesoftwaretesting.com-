@@ -19,7 +19,11 @@ public class HomePage extends BasePage {
     }
 
     public void clickSignInButton() {
-        getBrowserManager().getPage().locator("[data-test=\"nav-sign-in\"]").click();
+        byDataTest("nav-sign-in").click();
+    }
+
+    public void clickContactButton() {
+        byDataTest("nav-contact").click();
     }
 
     public void searchProduct(String productName) {
@@ -114,4 +118,5 @@ public class HomePage extends BasePage {
                 () -> select.selectOption(sortOption)
         );
     }
+
 }

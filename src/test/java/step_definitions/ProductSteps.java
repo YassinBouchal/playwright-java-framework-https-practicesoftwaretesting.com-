@@ -32,7 +32,7 @@ public class ProductSteps {
         assertThat(productPage.unitPrice()).hasText(testContext.getListedPrice().replace("$", ""));
     }
 
-    @When("I add {int} units of the product to the cart")
+    @When("I add {int} unit(s) of the product to the cart")
     public void i_add_units_of_the_product_to_the_cart(int quantity) {
         assertThat(productPage.addToCartButton()).isVisible();
 
@@ -62,6 +62,24 @@ public class ProductSteps {
     public void i_open_the_shopping_cart() {
         // Navigate to the shopping cart
         productPage.goToCart();
+    }
+
+    @And("I add the product to my favorites")
+    public void i_add_the_product_to_my_favorites() {
+        assertThat(productPage.productName()).isVisible();
+        productPage.addProductToFavorites();
+        assertThat(productPage.productSuccessfullyAddedToFavorites()).isVisible();
+    }
+
+    @When("I try to add the product to my favorites")
+    public void i_try_to_add_the_product_to_my_favorites() {
+        assertThat(productPage.productName()).isVisible();
+        productPage.addProductToFavorites();
+    }
+
+    @Then("I should see the unauthorized error message {string}")
+    public void i_should_see_the_unauthorized_error_message(String errorMessage) {
+        assertThat(productPage.unauthorizedMessage(errorMessage)).isVisible();
     }
 
 }

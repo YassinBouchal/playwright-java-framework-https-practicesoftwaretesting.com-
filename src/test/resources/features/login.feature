@@ -1,5 +1,5 @@
 @regression @login
-Feature: Practicesoftwaretesting.com - Login with valid credentials
+Feature: Practicesoftwaretesting.com - Login with valid and invalid credentials
 
   Background:
     Given I am on the home page
@@ -26,7 +26,7 @@ Feature: Practicesoftwaretesting.com - Login with valid credentials
     Examples:
       | email              | password | message                   |
       | example@google.com | 12345789 | Invalid email or password |
-      | examplegoogle.com  | 12345789 | Email format is invalid |
+      | examplegoogle.com  | 12345789 | Email format is invalid   |
       |                    | 12345789 | Email is required         |
       | example@google.com |          | Password is required      |
 

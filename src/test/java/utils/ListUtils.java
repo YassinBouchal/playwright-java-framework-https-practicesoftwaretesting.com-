@@ -1,9 +1,7 @@
 package utils;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
+import java.util.*;
 
 public class ListUtils {
 
@@ -35,5 +33,9 @@ public class ListUtils {
 
     public static BigDecimal parseBigDecimal(String text) {
         return new BigDecimal(text.replaceAll("[^0-9.]", ""));
+    }
+
+    public static String value(Map<String, String> data, String key) {
+        return Objects.toString(data.get(key), "");
     }
 }

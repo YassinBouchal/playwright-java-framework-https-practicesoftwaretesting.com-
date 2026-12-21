@@ -23,7 +23,10 @@ public class LoginPage extends BasePage {
         return getBrowserManager().getPage();
     }
 
-
+    public void goToHomePage() {
+        getBrowserManager().getPage().waitForURL("**/account");
+        byDataTest("nav-home").click();
+    }
 
     public Locator loggedInWith() {
         return getBrowserManager().getPage().locator("[data-test=\"nav-menu\"]");

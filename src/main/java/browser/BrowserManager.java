@@ -1,6 +1,7 @@
 package browser;
 
 import com.microsoft.playwright.*;
+import org.testng.ITestResult;
 
 import java.awt.*;
 import java.io.IOException;
@@ -8,7 +9,10 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Properties;
+import java.util.UUID;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -93,6 +97,11 @@ public class BrowserManager {
 
             }
             context.set(browser.get().newContext(new Browser.NewContextOptions().setViewportSize(width, height)));
+            // Start tracing before creating / navigating a page.
+            context.get().tracing().start(new Tracing.StartOptions()
+                    .setScreenshots(true)
+                    .setSnapshots(true)
+                    .setSources(true));
             page.set(context.get().newPage());
 
             //Set timeouts from properties file or use default values
@@ -106,10 +115,22 @@ public class BrowserManager {
         }
     }
 
-    public void tearDown() {
+    public void tearDown(String scenarioName) {
         try {
             logger.info("Tearing down Playwright...");
             if (page.get() != null) page.get().close();
+            // Stop tracing and export it into a zip archive.
+            Files.createDirectories(Paths.get("traces"));
+
+            String timestamp = LocalDateTime.now()
+                    .format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"));
+
+            String fileName = scenarioName.replaceAll("[^a-zA-Z0-9]", "_")
+                    + "_" + timestamp + ".zip";
+
+            context.get().tracing().stop(new Tracing.StopOptions()
+                    .setPath(Paths.get("traces", fileName)));
+
             if (context.get() != null) context.get().close();
             if (browser.get() != null) browser.get().close();
             if (playwright.get() != null) playwright.get().close();

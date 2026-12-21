@@ -10,6 +10,7 @@ public class TestContext {
     private final ThreadLocal<List<String>> selectedCategories = ThreadLocal.withInitial(() -> null);
     private final ThreadLocal<List<String>> productTitlesBeforeFilter = ThreadLocal.withInitial(() -> null);
     private final ThreadLocal<List<String>> productPricesBeforeSorting = ThreadLocal.withInitial(() -> null);
+    private final ThreadLocal<String> invoiceNumber = ThreadLocal.withInitial(() -> null);
 
     public String getListedName() {
         return listedName.get();
@@ -31,6 +32,10 @@ public class TestContext {
         return productPricesBeforeSorting.get();
     }
 
+    public String getInvoiceNumber() {
+        return invoiceNumber.get();
+    }
+
     public void setListedName(String listedName) {
         this.listedName.set(listedName);
     }
@@ -49,5 +54,9 @@ public class TestContext {
 
     public void setProductPricesBeforeSorting(List<String> productPricesBeforeSorting) {
         this.productPricesBeforeSorting.set(productPricesBeforeSorting);
+    }
+
+    public void setInvoiceNumber(String invoiceNumber) {
+        this.invoiceNumber.set(invoiceNumber);
     }
 }

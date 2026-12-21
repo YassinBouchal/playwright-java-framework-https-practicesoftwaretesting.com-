@@ -1,36 +1,64 @@
 package step_definitions.hooks;
 
+import api.clients.UserApiClient;
 import browser.BrowserManager;
+import context.UserContext;
 import io.cucumber.java.*;
+import pages.FavoritesPage;
+import pages.HomePage;
+import pages.LoginPage;
 
 public class Hooks {
     //picocontainer dependency used for dependency injection
     private final BrowserManager browserManager;
+    private final HomePage homePage;
+    private final LoginPage loginPage;
+    private final FavoritesPage favoritesPage;
+    private final UserContext userContext;
 
-    public Hooks(BrowserManager browserManager) {
+    public Hooks(BrowserManager browserManager, HomePage homePage, LoginPage loginPage, FavoritesPage favoritesPage, UserContext userContext) {
         this.browserManager = browserManager;
+        this.homePage = homePage;
+        this.loginPage = loginPage;
+        this.favoritesPage = favoritesPage;
+        this.userContext = userContext;
     }
 
-    //Runs once before all tests start
-//    @BeforeAll
-//    public static void beforeAll() {
-//        System.out.println("\nExecuting test suite....");
-//    }
-
-    //Runs once after all tests are done
-//    @AfterAll
-//    public static void afterAll() {
-//        System.out.println("\nFinished executing the test suite!");
-//    }
-
     //Runs before each test
-    @Before
+    @Before(order = 0)
     public void setup() {
         browserManager.setUp();
     }
 
+    @Before(value = "@authenticated", order = 10)   // runs after the browser is up
+    public void login() {
+        homePage.navigateToHomePage();
+        homePage.clickSignInButton();
+        // Create new customer and use it to login
+        UserApiClient userApiClient = new UserApiClient();
+        userApiClient.registerClient(userContext);
+        String email = userContext.get("email");
+        String password = userContext.get("password");
+        loginPage.login(email, password);
+        loginPage.goToHomePage();
+    }
+
+
+    @After(value = "@favorites", order = 10)        // runs first at the end: needs the browser still open
+    public void cleanFavorites() {
+        System.out.println("Cleaning favorites...");
+
+        browserManager.getPage().waitForResponse(
+                response -> response.url().equals("https://api.practicesoftwaretesting.com/favorites")
+                        && response.request().method().equals("GET")
+                        && response.status() == 200,
+                () -> homePage.navigate("https://practicesoftwaretesting.com/account/favorites")
+        );
+        favoritesPage.deleteFavorites();
+    }
+
     //Runs after each test
-    @After
+    @After(order = 0)
     public void tearDown(Scenario scenario) {
         try {
             if (scenario.isFailed()) {
@@ -38,7 +66,7 @@ public class Hooks {
                 scenario.attach(screenshot, "image/png", "screenshot");
             }
         } finally {
-            browserManager.tearDown();
+            browserManager.tearDown(scenario.getName());
         }
     }
 }
