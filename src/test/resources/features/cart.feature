@@ -1,6 +1,6 @@
 @regression @cart
 
-Feature: Add products to shopping cart
+Feature: Practicesoftwaretesting.com - Add products to shopping cart
 
   Background:
     Given I am on the home page

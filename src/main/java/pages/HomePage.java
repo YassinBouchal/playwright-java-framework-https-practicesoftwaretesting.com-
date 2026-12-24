@@ -39,6 +39,9 @@ public class HomePage extends BasePage {
 
         );
     }
+    public Locator loggedInWith() {
+        return getBrowserManager().getPage().locator("[data-test=\"nav-menu\"]");
+    }
 
     public Locator searchCaption() {
         return getBrowserManager().getPage().locator("[data-test=\"search-caption\"]");

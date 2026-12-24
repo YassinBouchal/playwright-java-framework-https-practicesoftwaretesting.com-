@@ -1,5 +1,6 @@
 package api.clients;
 
+import api.models.Customer;
 import api.models.CustomerAddress;
 import com.jayway.jsonpath.JsonPath;
 import com.microsoft.playwright.APIRequestContext;
@@ -31,38 +32,7 @@ public class UserApiClient {
 
     }
 
-    public HashMap<Object, Object> payload(CustomerAddress customerAddress) {
-
-        String firstName = faker.name().firstName();
-        String lastName = faker.name().lastName();
-        String emailAddress = faker.internet().emailAddress();
-        String password = faker.credentials()
-                .password(12, 16, true, true, true) + "a";
-
-        HashMap<String, String> addressDetails = new HashMap<>(Map.of(
-                "street", customerAddress.street(),
-                "house_number", customerAddress.houseNumber(),
-                "city", customerAddress.city(),
-                "state", customerAddress.state(),
-                "country", customerAddress.country(),
-                "postal_code", customerAddress.postalCode()
-        ));
-
-        HashMap<Object, Object> payload = new HashMap<>();
-        payload.put("first_name", firstName);
-        payload.put("last_name", lastName);
-        payload.put("email", emailAddress);
-        payload.put("password", password);
-        payload.put("address", addressDetails);
-
-        System.out.println("Email: " + payload.get("email"));
-        System.out.println("Password: " + payload.get("password"));
-        System.out.println("Address: " + payload.get("address"));
-
-        return payload;
-    }
-
-    public void registerClient(UserContext userContext) {
+    public Customer generateCustomer() {
         CustomerAddress customerAddress = new CustomerAddress(
                 STREET,
                 faker.address().buildingNumber(),
@@ -72,8 +42,29 @@ public class UserApiClient {
                 POSTAL_CODE
         );
 
+        // Use 'uuuu' instead of 'yyyy' for strict date parsing with java.time.
+        String dateOfBirth = faker.timeAndDate().birthday(18, 65, "uuuu-MM-dd");
+        String password = faker.credentials()
+                .password(12, 16, true, true, true) + "a"; // + 'a' added for lowercase
+
+        // Belgian phone (ex: 0475123456)
+        String phone = faker.numerify("04########");
+        return new Customer(
+                faker.name().firstName(),
+                faker.name().lastName(),
+                dateOfBirth,
+                customerAddress,
+                phone,
+                faker.internet().emailAddress(),
+                password
+        );
+    }
+
+    public void registerClient(UserContext userContext) {
+        Customer newCustomer = generateCustomer();
+
         try (Playwright playwright = Playwright.create()) {
-            HashMap<Object, Object> registerPayload = payload(customerAddress);
+            HashMap<Object, Object> registerPayload = newCustomer.toApiPayload();
             APIRequestContext apiRequestContext = playwright.request().newContext();
             APIResponse registerResponse = apiRequestContext.post(
                     "https://api.practicesoftwaretesting.com/users/register",
@@ -89,7 +80,8 @@ public class UserApiClient {
             userContext.set("password", registerPayload.get("password"));
             userContext.set("id", id);
             // Store address to UserContext
-            userContext.set("address", customerAddress);
+            userContext.set("address", newCustomer.address());
+            userContext.set("customer", newCustomer);
         }
     }
 }

@@ -24,7 +24,7 @@ public class CheckoutSteps {
 
     @Given("I am on the shopping cart page")
     public void i_am_on_the_shopping_cart_page() {
-        checkoutPage.goToCart();}
+        checkoutPage.goToCartPage();}
 
     @When("I complete the checkout steps with payment {string}")
     public void i_complete_the_checkout_steps_with_payment(String paymentMethod) {

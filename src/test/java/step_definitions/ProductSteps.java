@@ -61,7 +61,7 @@ public class ProductSteps {
     @When("I open the shopping cart")
     public void i_open_the_shopping_cart() {
         // Navigate to the shopping cart
-        productPage.goToCart();
+        productPage.goToCartPage();
     }
 
     @And("I add the product to my favorites")

@@ -1,8 +1,10 @@
 package step_definitions;
 
+import api.models.Customer;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.assertions.LocatorAssertions;
 import context.TestContext;
+import context.UserContext;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -23,10 +25,12 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 public class HomeSteps {
     private final HomePage homePage;
     private final TestContext testContext;
+    private final UserContext userContext;
 
-    public HomeSteps(HomePage homePage, TestContext testContext) {
+    public HomeSteps(HomePage homePage, TestContext testContext, UserContext userContext) {
         this.homePage = homePage;
         this.testContext = testContext;
+        this.userContext = userContext;
     }
 
     @Given("I am on the home page")
@@ -85,6 +89,11 @@ public class HomeSteps {
         int resultCount = homePage.getSearchResultCount();
         assertThat(homePage.products()).hasCount(resultCount);
         assertThat(homePage.noResults()).hasText(message);
+    }
+
+    @Then("I should be logged in with {string}")
+    public void i_should_be_logged_in_with(String username) {
+        assertThat(homePage.loggedInWith()).hasText(username);
     }
 
     @When("I check the {string} category")
@@ -215,5 +224,14 @@ public class HomeSteps {
     @And("I go to Contact page")
     public void i_go_to_contact_page() {
         homePage.clickContactButton();
+    }
+
+    @Then("I should see my name in the menu")
+    public void i_should_see_my_name_in_the_menu() {
+        Customer customer = userContext.get("customer");
+        String firstName = customer.firstName();
+        String lastName = customer.lastName();
+        String fullName = firstName + " " + lastName;
+        assertThat(homePage.loggedInWith()).hasText(fullName);
     }
 }

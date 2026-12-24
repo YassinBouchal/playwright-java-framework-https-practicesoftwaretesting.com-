@@ -57,7 +57,17 @@ public class BasePage {
         return getBrowserManager().getPage().getByText(text);
     }
 
-    public void goToCart() {
+    public void goToSignInPage() {
+        byDataTest("nav-sign-in").click();
+        getBrowserManager().getPage().waitForURL("**/auth/login");
+    }
+
+    public void goToRegistrationPage() {
+        navigate("https://practicesoftwaretesting.com/auth/register");
+        getBrowserManager().getPage().waitForURL("**/auth/register");
+    }
+
+    public void goToCartPage() {
         byDataTest("nav-cart").click();
         getBrowserManager().getPage().waitForURL("**/checkout");
     }

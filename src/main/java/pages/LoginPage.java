@@ -28,11 +28,11 @@ public class LoginPage extends BasePage {
         byDataTest("nav-home").click();
     }
 
-    public Locator loggedInWith() {
-        return getBrowserManager().getPage().locator("[data-test=\"nav-menu\"]");
-    }
-
     public Locator loginError() {
         return getBrowserManager().getPage().locator("[data-test$=\"-error\"]");
+    }
+
+    public Locator loginTitle() {
+        return getBrowserManager().getPage().getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Login"));
     }
 }
